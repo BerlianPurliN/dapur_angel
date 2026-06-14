@@ -54,7 +54,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { value: `${new Date().getFullYear() - site.foundedYear}+`, label: "Tahun melayani" },
-                { value: "5.000+", label: "Porsi terlayani" },
+                { value: "1000+", label: "Client terlayani" },
                 { value: "300+", label: "Acara sukses" },
                 { value: "4,9★", label: "Rating pelanggan" },
               ].map((stat) => (

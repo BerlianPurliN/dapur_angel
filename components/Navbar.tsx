@@ -58,12 +58,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <ButtonAnchor
-            href={waLink(`Halo ${site.name}, saya ingin bertanya tentang layanan katering.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="md"
-          >
+          <ButtonAnchor href="/contact" rel="noopener noreferrer" size="md">
             <WhatsAppIcon className="h-4 w-4" />
             Pesan Sekarang
           </ButtonAnchor>
@@ -78,13 +73,20 @@ export default function Navbar() {
           aria-label={open ? "Tutup menu" : "Buka menu"}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-cream-deep md:hidden"
         >
-          {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          {open ? (
+            <CloseIcon className="h-6 w-6" />
+          ) : (
+            <MenuIcon className="h-6 w-6" />
+          )}
         </button>
       </nav>
 
       {/* Panel menu mobile */}
       {open ? (
-        <div id="mobile-menu" className="border-t border-black/5 bg-cream md:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-black/5 bg-cream md:hidden"
+        >
           <ul className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -103,7 +105,9 @@ export default function Navbar() {
             ))}
             <li className="pt-2">
               <ButtonAnchor
-                href={waLink(`Halo ${site.name}, saya ingin bertanya tentang layanan katering.`)}
+                href={waLink(
+                  `Halo ${site.name}, saya ingin bertanya tentang layanan katering.`,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lg"

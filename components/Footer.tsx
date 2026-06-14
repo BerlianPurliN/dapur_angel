@@ -2,7 +2,6 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import {
   InstagramIcon,
-  FacebookIcon,
   TikTokIcon,
   MapPinIcon,
   PhoneIcon,
@@ -12,8 +11,7 @@ import {
 import { navItems, contact, social, site } from "@/lib/site";
 
 const socialLinks = [
-  { href: social.instagram, label: "Instagram", Icon: InstagramIcon },
-  { href: social.facebook, label: "Facebook", Icon: FacebookIcon },
+  { href: social.instagram, label: "Instagram", Icon: InstagramIcon },  
   { href: social.tiktok, label: "TikTok", Icon: TikTokIcon },
 ];
 
@@ -27,10 +25,6 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Logo />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {site.tagline}. Katering & masakan rumahan untuk keseharian dan
-              momen spesial Anda.
-            </p>
             <div className="mt-5 flex gap-3">
               {socialLinks.map(({ href, label, Icon }) => (
                 <a

@@ -49,7 +49,7 @@ export default function ServicesPage() {
             {processSteps.map((step, i) => (
               <li key={step.step} className="relative">
                 <div className="h-full rounded-2xl bg-white p-7 ring-1 ring-black/5">
-                  <span className="font-display text-4xl font-bold text-brand-light">
+                  <span className="font-display text-4xl font-bold text-brand">
                     {step.step}
                   </span>
                   <h3 className="mt-3 text-lg font-bold text-ink">

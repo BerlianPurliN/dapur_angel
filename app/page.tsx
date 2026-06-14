@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
@@ -22,98 +23,72 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-cream">
-        <div className="absolute inset-0 bg-dots opacity-60" aria-hidden />
+        {/* Logo besar transparan — layer paling bawah */}
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          aria-hidden
+        >
+          <Image
+            src="/logo.png"
+            alt=""
+            width={700}
+            height={700}
+            className="h-[80%] w-auto max-w-[80%] object-contain opacity-[0.06]"
+            priority
+          />
+        </div>
+        <div className="absolute inset-0 bg-dots opacity-40" aria-hidden />
         <div
           className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-light blur-3xl"
           aria-hidden
         />
-        <Container className="relative py-20 sm:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-light px-4 py-1.5 text-sm font-semibold text-brand">
-                <StarIcon className="h-4 w-4" />
-                Katering rumahan sejak {site.foundedYear}
-              </span>
-              <h1 className="mt-6 text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
-                {site.tagline}
-              </h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-                {site.description}
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/services" size="lg">
-                  Pelajari Layanan Kami
-                  <ArrowRightIcon className="h-5 w-5" />
-                </ButtonLink>
-                <ButtonAnchor
-                  href={waLink(
-                    `Halo ${site.name}, saya ingin memesan katering.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                  size="lg"
-                >
-                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
-                  Pesan via WhatsApp
-                </ButtonAnchor>
-              </div>
-
-              <dl className="mt-12 grid max-w-md grid-cols-3 gap-6">
-                {[
-                  { value: "10+", label: "Tahun pengalaman" },
-                  { value: "5.000+", label: "Porsi terlayani" },
-                  { value: "4,9★", label: "Rating pelanggan" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-display text-2xl font-bold text-brand sm:text-3xl">
-                      {stat.value}
-                    </dt>
-                    <dd className="mt-1 text-xs text-muted sm:text-sm">
-                      {stat.label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* Panel visual dekoratif */}
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="aspect-square rounded-[2rem] bg-gradient-to-br from-brand via-brand-dark to-[#6b2410] p-8 shadow-xl shadow-brand/20">
-                <div className="flex h-full flex-col justify-between rounded-3xl bg-white/10 p-7 backdrop-blur-sm ring-1 ring-white/20">
-                  <div className="text-white">
-                    <p className="font-display text-2xl font-bold">
-                      Menu Hari Ini
-                    </p>
-                    <p className="mt-1 text-sm text-white/80">
-                      Segar, hangat, dan penuh cinta
-                    </p>
-                  </div>
-                  <ul className="space-y-3 text-white">
-                    {[
-                      "Ayam Bakar Madu",
-                      "Sayur Lodeh Komplit",
-                      "Sambal Terasi Spesial",
-                      "Nasi Putih Pulen",
-                    ].map((item) => (
-                      <li key={item} className="flex items-center gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
-                          <CheckIcon className="h-4 w-4" />
-                        </span>
-                        <span className="text-sm font-medium">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div
-                className="absolute -bottom-5 -left-5 hidden rounded-2xl bg-white px-5 py-4 shadow-lg ring-1 ring-black/5 sm:block"
-                aria-hidden
+        <div
+          className="absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-brand-light blur-3xl"
+          aria-hidden
+        />
+        <Container className="relative py-24 sm:py-32">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-light px-4 py-1.5 text-sm font-semibold text-brand">
+              <StarIcon className="h-4 w-4" />
+              Katering rumahan sejak {site.foundedYear}
+            </span>
+            <h1 className="mt-6 text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
+              {site.tagline}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              {site.description}
+            </p>
+            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+              <ButtonLink href="/services" size="lg">
+                Pelajari Layanan Kami
+                <ArrowRightIcon className="h-5 w-5" />
+              </ButtonLink>
+              <ButtonAnchor
+                href="/contact"
+                variant="secondary"
+                size="lg"
               >
-                <p className="font-display text-xl font-bold text-ink">Higienis</p>
-                <p className="text-xs text-muted">Bahan segar setiap hari</p>
-              </div>
+                <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                Pesan via WhatsApp
+              </ButtonAnchor>
             </div>
+
+            <dl className="mt-14 grid w-full max-w-xl grid-cols-3 gap-6">
+              {[
+                { value: "5+", label: "Tahun pengalaman" },
+                { value: "1000+", label: "Client terlayani" },
+                { value: "4,9★", label: "Rating pelanggan" },
+              ].map((stat) => (
+                <div key={stat.label} className="text-center">
+                  <dt className="font-display text-3xl font-bold text-brand sm:text-4xl">
+                    {stat.value}
+                  </dt>
+                  <dd className="mt-1 text-xs text-muted sm:text-sm">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
@@ -243,7 +218,7 @@ export default function Home() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <ButtonAnchor
                   href={waLink(
-                    `Halo ${site.name}, saya ingin konsultasi untuk acara saya.`
+                    `Halo ${site.name}, saya ingin konsultasi untuk acara saya.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-/** Logo berbasis teks (nama brand). Ganti dengan <Image> bila punya logo gambar. */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
     <Link
@@ -9,8 +9,14 @@ export default function Logo({ className = "" }: { className?: string }) {
       aria-label={`${site.name} — Beranda`}
       className={`group inline-flex items-center gap-2.5 ${className}`}
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-base font-bold text-white shadow-sm">
-        DA
+      <span className="relative h-13 w-13 overflow-hidden rounded-full bg-brand shadow-sm">
+        <Image
+          src="/logo.png"
+          alt={`${site.name} logo`}
+          width={55}
+          height={55}
+          className="object-cover"
+        />
       </span>
       <span className="font-display text-xl font-bold tracking-tight text-ink">
         {site.name}

@@ -8,16 +8,17 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), ui-serif, Georgia, serif;
 
-  /* Palet hangat untuk brand kuliner */
-  --color-cream: #fffaf3;
-  --color-cream-deep: #fdf1e3;
-  --color-ink: #2b211c;
-  --color-muted: #7c6f66;
+  /* REVISI: Mengubah cream menjadi putih bersih & abu-abu netral modern */
+  --color-cream: #ffffff;         /* Putih bersih untuk background utama */
+  --color-cream-deep: #f8fafc;    /* Abu-abu super muda (Slate-50) untuk variasi seksi/card */
+  --color-ink: #0f172a;           /* Navy/Slate gelap (Slate-900) agar teks terlihat tajam & modern */
+  --color-muted: #64748b;         /* Abu-abu muted (Slate-500) untuk teks sekunder */
 
-  --color-brand: #c2410c; /* terracotta / oranye hangat */
-  --color-brand-dark: #9a3412;
-  --color-brand-light: #fde7d6;
-  --color-accent: #f59e0b; /* amber */
+  /* Palet Hijau Segar */
+  --color-brand: #15803d;       
+  --color-brand-dark: #166534;  
+  --color-brand-light: #dcfce7; 
+  --color-accent: #84cc16;      
 }
 
 :root {
@@ -26,12 +27,13 @@
 
 @layer base {
   body {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
+  background-color: var(--color-cream); /* Sekarang bernilai #ffffff */
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 
   h1,
   h2,
@@ -52,4 +54,40 @@
 .bg-dots {
   background-image: radial-gradient(var(--color-brand-light) 1.4px, transparent 1.4px);
   background-size: 22px 22px;
+}
+
+/*
+ * Animasi reveal saat scroll.
+ * Kelas diterapkan oleh <ScrollReveal /> (lihat components/ScrollReveal.tsx):
+ *  - .reveal-init  : kondisi awal tersembunyi (hanya untuk elemen di luar viewport)
+ *  - .reveal-shown : kondisi akhir (fade + naik ke posisi)
+ * Tanpa JS, elemen tetap tampil normal. Dihormati prefers-reduced-motion.
+ */
+main > section {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main > section.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+main > section.reveal-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  main > section {
+    transition: none;
+  }
+  main > section.reveal-init {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -11,27 +11,25 @@ export const site = {
   // Tagline singkat untuk hero & SEO
   tagline: "Masakan Rumahan, Rasa Penuh Cinta",
   description:
-    "Dapur Angel adalah layanan katering & masakan rumahan untuk kebutuhan harian, acara keluarga, hingga event spesial. Bahan segar, higienis, dan tepat waktu.",
-  // Ganti dengan domain production Anda. Dipakai untuk metadata SEO & Open Graph.
+    "Dapur Angel adalah layanan katering & masakan rumahan di Surabaya untuk kebutuhan harian, acara keluarga, hingga event spesial. Bahan segar, higienis, dan tepat waktu.",
   url: "https://dapurangel.id",
   locale: "id_ID",
-  foundedYear: 2015,
+  foundedYear: 2021,
 } as const;
 
 export const contact = {
   // Nomor WhatsApp format internasional TANPA tanda + atau spasi (cth. 62 untuk Indonesia)
-  whatsapp: "6281234567890",
+  whatsapp: "6285258770939",
   // Versi tampilan nomor telepon
-  phoneDisplay: "+62 812-3456-7890",
-  email: "halo@dapurangel.id",
-  address: "Jl. Melati No. 12, Kebayoran Baru, Jakarta Selatan 12120",
+  phoneDisplay: "+62 852-5877-0939",
+  email: "dapurangel43@gmail.com",
+  address: "Jl. Maspati I No.18, Bubutan, Surabaya",
   hours: "Senin – Sabtu, 08.00 – 20.00 WIB",
 } as const;
 
 export const social = {
-  instagram: "https://instagram.com/dapurangel",
-  facebook: "https://facebook.com/dapurangel",
-  tiktok: "https://tiktok.com/@dapurangel",
+  instagram: "https://instagram.com/dapurangel.sby",
+  tiktok: "https://tiktok.com/@dapurangel.sby",
 } as const;
 
 /** Item navigasi utama (Navbar & Footer). */
@@ -184,7 +182,7 @@ export const mission: string[] = [
 ];
 
 export const vision =
-  "Menjadi penyedia katering rumahan terpercaya yang menghadirkan kehangatan masakan rumah di setiap meja makan keluarga dan acara di Indonesia.";
+  "Menjadi penyedia katering rumahan terpercaya yang menghadirkan kehangatan masakan rumah di setiap meja makan keluarga dan acara di Surabaya dan sekitarnya.";
 
 export type TeamMember = {
   name: string;

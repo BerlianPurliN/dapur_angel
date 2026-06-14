@@ -2,24 +2,16 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
-import { ButtonAnchor } from "@/components/Button";
+
 import {
   PhoneIcon,
   MailIcon,
   MapPinIcon,
   ClockIcon,
-  WhatsAppIcon,
   InstagramIcon,
-  FacebookIcon,
   TikTokIcon,
 } from "@/components/icons";
-import {
-  site,
-  contact,
-  social,
-  waLink,
-  mapsEmbedUrl,
-} from "@/lib/site";
+import { site, contact, social, mapsEmbedUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
@@ -53,7 +45,6 @@ const contactInfo = [
 
 const socialLinks = [
   { href: social.instagram, label: "Instagram", Icon: InstagramIcon },
-  { href: social.facebook, label: "Facebook", Icon: FacebookIcon },
   { href: social.tiktok, label: "TikTok", Icon: TikTokIcon },
 ];
 
@@ -89,32 +80,6 @@ export default function ContactPage() {
 
             {/* Info kontak */}
             <div className="space-y-8">
-              {/* WhatsApp CTA */}
-              <div className="rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-7 text-white shadow-lg shadow-brand/20 sm:p-8">
-                <WhatsAppIcon className="h-9 w-9" />
-                <h2 className="mt-4 text-xl font-bold">
-                  Respons tercepat via WhatsApp
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">
-                  Chat langsung dengan tim kami untuk konsultasi, ketersediaan,
-                  dan penawaran harga.
-                </p>
-                <div className="mt-6">
-                  <ButtonAnchor
-                    href={waLink(
-                      `Halo ${site.name}, saya ingin bertanya tentang layanan katering.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="secondary"
-                    size="lg"
-                  >
-                    <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
-                    Chat Sekarang
-                  </ButtonAnchor>
-                </div>
-              </div>
-
               {/* Daftar info */}
               <ul className="space-y-4">
                 {contactInfo.map(({ Icon, label, value, href }) => (
