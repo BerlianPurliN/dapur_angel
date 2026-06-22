@@ -64,9 +64,10 @@ export default function Home() {
                 <ArrowRightIcon className="h-5 w-5" />
               </ButtonLink>
               <ButtonAnchor
-                href="/contact"
+                href="https://wa.me/6285258770939?text=Halo%20Katering%20Rumahan%2C%20saya%20ingin%20konsultasi%20untuk%20acara%20saya."
                 variant="secondary"
                 size="lg"
+                target="_blank"
               >
                 <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
                 Pesan via WhatsApp

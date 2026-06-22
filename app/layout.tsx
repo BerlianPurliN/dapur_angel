@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
-    apple: "/logo.png",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     type: "website",
@@ -116,6 +116,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           strategy="afterInteractive"
         />
+         <link rel="apple-touch-icon" href="/logo.png" />
       </head>
       <body className="flex min-h-full flex-col">
         <Navbar />
